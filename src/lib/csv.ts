@@ -72,21 +72,36 @@ export function extractCodes(text: string): string[] {
   return [...codes];
 }
 
-/** Extrae los correos del export de Luma (normalizados lower/trim). */
+// Valores de estado que cuentan como "aceptado" en Luma (y variantes en español).
+const APPROVED = new Set(["approved", "accepted", "aceptado", "aprobado"]);
+
+/**
+ * Extrae los correos del export de Luma (normalizados lower/trim).
+ * Si el CSV trae una columna de estado (approval_status / estado), solo
+ * incluye los aprobados/aceptados. Si no hay tal columna, toma todos.
+ */
 export function extractEmails(text: string): string[] {
   const rows = parseCsv(text);
   if (rows.length === 0) return [];
 
   let emailIdx = -1;
+  let statusIdx = -1;
   const hasHeader = looksLikeHeader(rows[0]);
   if (hasHeader) {
     emailIdx = rows[0].findIndex((c) => /email|correo/i.test(c));
+    statusIdx = rows[0].findIndex((c) =>
+      /approval_status|(^|_)status$|estado|aprob/i.test(c),
+    );
   }
 
   const start = hasHeader ? 1 : 0;
   const emails = new Set<string>();
   for (let i = start; i < rows.length; i++) {
     const row = rows[i];
+    if (statusIdx >= 0) {
+      const status = (row[statusIdx] ?? "").trim().toLowerCase();
+      if (!APPROVED.has(status)) continue; // solo aceptados
+    }
     const raw =
       emailIdx >= 0 ? row[emailIdx] : row.find((c) => EMAIL_RE.test(c));
     const email = (raw ?? "").trim().toLowerCase();
