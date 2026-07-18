@@ -24,25 +24,44 @@ export function UploadForm({
     {},
   );
   return (
-    <form action={formAction} className="flex flex-col gap-3">
-      <p className="text-sm text-muted">{hint}</p>
+    <form action={formAction} className="flex flex-col gap-4">
+      <p className="text-[13px] leading-snug text-muted">{hint}</p>
       <input type="hidden" name="campaignId" value={campaignId} />
+      <label htmlFor={`file-${kind}`} className="sr-only">
+        {label}
+      </label>
       <input
+        id={`file-${kind}`}
         type="file"
         name="file"
         accept=".csv,text/csv"
         required
-        className="text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-border file:px-3 file:py-2 file:text-foreground"
+        className="text-[13px] text-muted file:mr-3 file:h-9 file:border file:border-line file:bg-paper file:px-3 file:text-ink"
       />
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-xl border border-border px-4 py-2 text-sm font-medium hover:border-accent disabled:opacity-50"
+        aria-busy={pending}
+        className="btn btn-ghost h-11 w-full text-sm"
       >
         {pending ? "Subiendo…" : label}
       </button>
-      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
-      {state.ok && <p className="text-sm text-emerald-400">{state.ok}</p>}
+      {state.error && (
+        <p
+          className="border border-ink px-3 py-2.5 text-[13px]"
+          aria-live="polite"
+        >
+          {state.error}
+        </p>
+      )}
+      {state.ok && (
+        <p
+          className="border border-line px-3 py-2.5 text-[13px] text-muted"
+          aria-live="polite"
+        >
+          {state.ok}
+        </p>
+      )}
     </form>
   );
 }

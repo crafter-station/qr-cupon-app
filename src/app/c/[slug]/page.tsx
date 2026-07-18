@@ -14,17 +14,27 @@ export default async function ClaimPage({
   if (!campaign) notFound();
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-8 px-5 py-10">
-      <header className="text-center">
-        <h1 className="text-2xl font-semibold">{campaign.name}</h1>
-        <p className="mt-2 text-muted">
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6 py-14">
+      <div className="rise" style={{ animationDelay: "0ms" }}>
+        <p className="eyebrow">Canje de códigos</p>
+        <h1 className="mt-3 text-pretty text-2xl font-semibold leading-tight tracking-tight">
+          {campaign.name}
+        </h1>
+        <p className="mt-3 text-sm text-muted">
           Pon tu correo de Luma para recibir tu código.
         </p>
-      </header>
-      <div className="rounded-2xl border border-border bg-card p-6">
+      </div>
+
+      <div className="rule my-8 rise" style={{ animationDelay: "60ms" }} />
+
+      <div className="rise" style={{ animationDelay: "120ms" }}>
         <ClaimForm slug={campaign.slug} />
       </div>
-      <p className="text-center text-xs text-muted">
+
+      <p
+        className="mt-8 text-center text-xs text-muted rise"
+        style={{ animationDelay: "180ms" }}
+      >
         Un código por persona registrada.
       </p>
     </main>

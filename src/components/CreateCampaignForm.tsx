@@ -10,22 +10,33 @@ export function CreateCampaignForm() {
   );
   return (
     <form action={action} className="flex flex-col gap-3 sm:flex-row">
+      <label htmlFor="name" className="sr-only">
+        Nombre de la campaña
+      </label>
       <input
+        id="name"
         type="text"
         name="name"
         required
-        placeholder="Nombre de la oportunidad (ej. Hackathon Julio)"
-        className="flex-1 rounded-xl border border-border bg-background px-4 py-3 outline-none focus:border-accent"
+        autoComplete="off"
+        placeholder="Nombre de la oportunidad…"
+        className="field flex-1"
       />
       <button
         type="submit"
         disabled={pending}
-        className="rounded-xl bg-accent px-5 py-3 font-medium text-white disabled:opacity-50"
+        aria-busy={pending}
+        className="btn shrink-0"
       >
         {pending ? "Creando…" : "Crear campaña"}
       </button>
       {state.error && (
-        <p className="text-sm text-red-400 sm:hidden">{state.error}</p>
+        <p
+          className="border border-ink px-3 py-2.5 text-[13px] sm:hidden"
+          aria-live="polite"
+        >
+          {state.error}
+        </p>
       )}
     </form>
   );

@@ -9,23 +9,34 @@ export function LoginForm() {
     {},
   );
   return (
-    <form action={action} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-2">
-        <span className="text-sm text-muted">Token de admin</span>
+    <form action={action} className="flex flex-col gap-5">
+      <label htmlFor="token" className="flex flex-col gap-2.5">
+        <span className="eyebrow">Token de admin</span>
         <input
+          id="token"
           type="password"
           name="token"
           required
           autoFocus
+          autoComplete="off"
+          spellCheck={false}
           placeholder="••••••••"
-          className="rounded-xl border border-border bg-background px-4 py-3 outline-none focus:border-accent"
+          className="field"
         />
       </label>
-      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
+      {state.error && (
+        <p
+          className="border border-ink px-3 py-2.5 text-[13px]"
+          aria-live="polite"
+        >
+          {state.error}
+        </p>
+      )}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-xl bg-accent px-4 py-3 font-medium text-white disabled:opacity-50"
+        aria-busy={pending}
+        className="btn w-full"
       >
         {pending ? "Entrando…" : "Entrar"}
       </button>

@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-border bg-background px-4 py-3 text-center">
-      <p className="text-2xl font-semibold">{value}</p>
-      <p className="text-xs text-muted">{label}</p>
+    <div className="bg-paper px-4 py-5 text-center">
+      <p className="tnum text-3xl font-semibold tracking-tight">{value}</p>
+      <p className="eyebrow mt-1.5">{label}</p>
     </div>
   );
 }
@@ -32,49 +32,60 @@ export default async function CampaignDetail({
   const remaining = c.total_codes - c.used_codes;
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-5 py-10">
-      <header>
+    <main className="mx-auto flex w-full max-w-2xl flex-col px-6 py-14">
+      <header className="rise">
         <Link
           href="/admin"
-          className="text-sm text-muted hover:text-foreground"
+          className="text-[13px] text-muted underline-offset-4 hover:text-ink hover:underline"
         >
           ← Campañas
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold">{c.name}</h1>
+        <h1 className="mt-4 text-pretty text-2xl font-semibold leading-tight tracking-tight">
+          {c.name}
+        </h1>
       </header>
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Invitados Luma" value={c.guests} />
-        <Stat label="Códigos totales" value={c.total_codes} />
+      <section
+        className="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4 rise"
+        style={{ animationDelay: "60ms" }}
+      >
+        <Stat label="Invitados" value={c.guests} />
+        <Stat label="Códigos" value={c.total_codes} />
         <Stat label="Canjeados" value={c.used_codes} />
         <Stat label="Disponibles" value={remaining} />
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="mb-3 font-medium">1 · Códigos</h2>
+      <section
+        className="mt-6 grid gap-6 sm:grid-cols-2 rise"
+        style={{ animationDelay: "120ms" }}
+      >
+        <div className="card p-5">
+          <p className="eyebrow mb-4">01 · Códigos</p>
           <UploadForm
             campaignId={c.id}
             kind="codes"
             label="Subir códigos"
-            hint="CSV con los códigos (una columna 'code' o la primera columna)."
+            hint="CSV con los códigos (columna 'code' o la primera columna)."
           />
         </div>
-        <div className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="mb-3 font-medium">2 · Invitados de Luma</h2>
+        <div className="card p-5">
+          <p className="eyebrow mb-4">02 · Invitados de Luma</p>
           <UploadForm
             campaignId={c.id}
             kind="guests"
             label="Subir invitados"
-            hint="Export CSV de Luma (detecto la columna de email automáticamente)."
+            hint="Export CSV de Luma. Solo se cargan los aceptados (approved)."
           />
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-6">
-        <h2 className="mb-4 text-center font-medium">
-          3 · Comparte el QR en el salón
-        </h2>
+      <section
+        className="card mt-6 p-8 rise"
+        style={{ animationDelay: "180ms" }}
+      >
+        <p className="eyebrow mb-6 text-center">
+          03 · Comparte el QR en el salón
+        </p>
         <CampaignShare url={url} slug={c.slug} />
       </section>
     </main>
